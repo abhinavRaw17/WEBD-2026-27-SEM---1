@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase</title>
+    <style>
+        body {
+            margin: 0;
+        }
+        h2, p {
+            margin: 0;
+        }
+        nav {
+            background-color: #222;
+            padding: 1em;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+        .logo {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .actions a {
+            margin-left: 1em;
+            font-weight: bold;
+        }
+
+        /* mobile first */
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8em;
+        }
+        ul {
+            text-align: center;
+        }
+        li {
+            padding: 0.4em;
+        }
+        @media (min-width: 768px) {
+            nav {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            ul {
+                display: flex;
+                gap: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ShopEase</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Deals</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="actions">
+            <a href="#">Cart &#128722;</a>
+            <a href="#">Login</a>
+        </div>
+    </nav>
+    <h2>Welcome to ShopEase!</h2>
+    <p>Your one-stop destination for all shopping needs.</p>
+
+</body>
+</html>
+<!--ABHINAV SINGH BHADAURIA-->
+<!--CLASS:CSE-1 S.NO:37-->
+<!--ADMISSION NO:2026B01010596-->
