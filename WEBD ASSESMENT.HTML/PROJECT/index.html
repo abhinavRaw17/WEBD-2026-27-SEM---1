@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LastBite - Good food deserves a second chance</title>
+<style>
+/* ---------- Basic page ---------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #2b2b2b;
+    background-color: #fff8ea;
+}
+h2 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: #14432a;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+.section {
+    padding: 50px 5%;
+}
+.green {
+    background-color: #e3efdf;
+}
+.intro {
+    text-align: center;
+    margin: 0 0 30px 0;
+}
+
+/* ---------- Student details strip ---------- */
+.strip {
+    display: block;
+    background-color: #f28c28;
+    color: #1d1d1d;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #14432a;
+    padding: 15px 5%;
+}
+.navbar a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 12px;
+}
+.navbar .logo {
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: bold;
+    padding: 0;
+}
+.orange {
+    display: inline;
+    color: #f9a94b;
+}
+#menu {
+    display: none;
+}
+.hamburger {
+    display: none;
+    color: white;
+    font-size: 1.8rem;
+}
+
+/* ---------- Banner ---------- */
+.banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    padding: 20px 5%;
+    background-color: #1f5c3b;
+    color: white;
+    text-align: center;
+}
+.banner h1 {
+    font-family: Georgia, serif;
+    font-size: 3.2rem;
+    margin: 0;
+}
+.banner p {
+    font-size: 1.2rem;
+    margin: 20px 0 30px 0;
+}
+.button {
+    display: inline-block;
+    background-color: #f28c28;
+    color: #1d1d1d;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    padding: 14px 28px;
+}
+
+/* ---------- Food bag grid ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.card {
+    background-color: white;
+    border: 1px solid #d9cfb8;
+    margin: 10px;
+}
+.card img {
+    display: block;
+    width: 100%;
+}
+.card-text {
+    padding: 15px;
+}
+.card h3 {
+    color: #14432a;
+    margin: 0 0 8px 0;
+}
+.card p {
+    margin: 0 0 10px 0;
+}
+.price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #b34700;
+}
+.old {
+    font-size: 0.9rem;
+    color: #666666;
+}
+.card .button {
+    display: block;
+    text-align: center;
+    padding: 10px;
+}
+
+/* ---------- How it works (float and clear) ---------- */
+.left {
+    float: left;
+    width: 48%;
+}
+.right {
+    float: right;
+    width: 48%;
+}
+.clear {
+    clear: both;
+}
+.section li, .section dd {
+    margin: 0 0 8px 0;
+}
+.section dt {
+    font-weight: bold;
+    color: #14432a;
+}
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #14432a;
+}
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+th, td {
+    border: 1px solid #b9c9b4;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #14432a;
+    color: white;
+}
+.details {
+    width: 60%;
+    margin: 0 auto;
+}
+.details th, .details td {
+    text-align: left;
+}
+
+/* ---------- Partner shops (flexbox) ---------- */
+.shops {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: stretch;
+}
+.shop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 26%;
+    background-color: white;
+    border: 1px solid #d9cfb8;
+    padding: 20px;
+    text-align: center;
+}
+.letters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    background-color: #14432a;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+/* ---------- Video ---------- */
+.video {
+    text-align: center;
+}
+iframe {
+    width: 70%;
+    height: 420px;
+    border: 5px solid #14432a;
+}
+
+/* ---------- Form ---------- */
+form {
+    width: 50%;
+    margin: 0 auto;
+    background-color: white;
+    border: 1px solid #d9cfb8;
+    padding: 30px;
+}
+form label {
+    display: block;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+}
+form input, form select, form textarea {
+    display: block;
+    width: 94%;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    border: 1px solid #777777;
+    padding: 10px;
+    margin: 0 0 18px 0;
+}
+form select {
+    width: 97.5%;
+}
+.reset {
+    background-color: #e3efdf;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background-color: #14432a;
+    color: white;
+    text-align: center;
+    padding: 30px 5%;
+}
+.footer a {
+    color: #f9a94b;
+    padding: 0 10px;
+}
+
+/* ---------- Tablet: 1024px and below ---------- */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .navbar a {
+        padding: 10px 5px;
+    }
+    form, .details {
+        width: 80%;
+    }
+    iframe {
+        width: 90%;
+    }
+}
+
+/* ---------- Mobile: 768px and below (hamburger menu) ---------- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+    .links, .cart {
+        display: none;
+        width: 100%;
+        text-align: center;
+    }
+    .links a, .cart a {
+        display: block;
+    }
+    #menu:checked ~ .links, #menu:checked ~ .cart {
+        display: block;
+    }
+    .shops {
+        flex-direction: column;
+        align-items: center;
+    }
+    .shop {
+        width: 80%;
+        margin: 0 0 20px 0;
+    }
+    .left, .right {
+        float: none;
+        width: 100%;
+    }
+}
+
+/* ---------- Small mobile: 600px and below ---------- */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .banner h1 {
+        font-size: 2.2rem;
+    }
+    form {
+        width: auto;
+        padding: 20px;
+    }
+    form input, form textarea {
+        width: 90%;
+    }
+    .details {
+        width: 100%;
+    }
+    th, td {
+        font-size: 0.8rem;
+        padding: 5px;
+    }
+    iframe {
+        width: 95%;
+        height: 220px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Student details -->
+<div class="strip">
+    Abhinav Singh Bhadauria | CSE-1 | S.No. 37 | Admission No. 2026B01010596
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="home">
+    <a class="logo" href="#home">Last<span class="orange">Bite</span></a>
+    <input type="checkbox" id="menu">
+    <label class="hamburger" for="menu">&#9776;</label>
+    <div class="links">
+        <a href="#bags">Food Bags</a>
+        <a href="#how">How It Works</a>
+        <a href="#timings">Timings</a>
+        <a href="#shops">Shops</a>
+        <a href="#video">Video</a>
+        <a href="#reserve">Reserve</a>
+    </div>
+    <div class="cart">
+        <a href="#reserve"><b>Cart &#128722;</b></a>
+        <a href="#login"><b>Login</b></a>
+    </div>
+</nav>
+
+<!-- Banner -->
+<div class="banner">
+    <h1>Good food deserves a <span class="orange">second chance.</span></h1>
+    <p>Buy unsold food from shops in Copenhagen at a much lower price, just before they close.</p>
+    <a class="button" href="#bags">Find a Bag</a>
+</div>
+
+<!-- Food bags -->
+<div class="section" id="bags">
+    <h2>Today's Surprise Bags</h2>
+    <p class="intro">You choose the shop. <i>What is inside the bag is a surprise!</i></p>
+    <div class="grid">
+
+        <div class="card">
+            <img src="images/bakery.jpg" alt="Bakery bag">
+            <div class="card-text">
+                <h3>Bakery Bag</h3>
+                <p>Bread, rolls and pastries baked this morning.</p>
+                <p><span class="price">&euro;4</span> <span class="old">Was &euro;12</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/pizza.jpg" alt="Pizza bag">
+            <div class="card-text">
+                <h3>Pizza Bag</h3>
+                <p>Mixed pizza slices from the evening oven.</p>
+                <p><span class="price">&euro;5</span> <span class="old">Was &euro;15</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/sushi.jpg" alt="Sushi bag">
+            <div class="card-text">
+                <h3>Sushi Bag</h3>
+                <p>A box of rolls made fresh the same day.</p>
+                <p><span class="price">&euro;7</span> <span class="old">Was &euro;21</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/fruit.jpg" alt="Fruit and vegetable bag">
+            <div class="card-text">
+                <h3>Fruit &amp; Veg Bag</h3>
+                <p>Odd shapes and sizes, but the same good taste.</p>
+                <p><span class="price">&euro;3</span> <span class="old">Was &euro;9</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/cafe.jpg" alt="Cafe bag">
+            <div class="card-text">
+                <h3>Caf&eacute; Bag</h3>
+                <p>Sandwiches, wraps and a small snack.</p>
+                <p><span class="price">&euro;4</span> <span class="old">Was &euro;13</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/dessert.jpg" alt="Dessert bag">
+            <div class="card-text">
+                <h3>Dessert Bag</h3>
+                <p>Cakes, muffins and cookies of the day.</p>
+                <p><span class="price">&euro;5</span> <span class="old">Was &euro;16</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/grocery.jpg" alt="Grocery bag">
+            <div class="card-text">
+                <h3>Grocery Bag</h3>
+                <p>Daily items that are close to their date.</p>
+                <p><span class="price">&euro;6</span> <span class="old">Was &euro;18</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/breakfast.jpg" alt="Hotel breakfast bag">
+            <div class="card-text">
+                <h3>Hotel Breakfast Bag</h3>
+                <p>Food left from the morning hotel buffet.</p>
+                <p><span class="price">&euro;5</span> <span class="old">Was &euro;17</span></p>
+                <a class="button" href="#reserve">Reserve</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="section green" id="how">
+    <h2>How It Works</h2>
+    <div class="left">
+        <h3>Four easy steps</h3>
+        <ol>
+            <li><b>Choose</b> a bag from a shop near you.</li>
+            <li><b>Reserve</b> it using the form on this page.</li>
+            <li><b>Collect</b> it during the pickup time:
+                <ul>
+                    <li>Carry your own bag</li>
+                    <li>Tell the shop your name</li>
+                </ul>
+            </li>
+            <li><b>Enjoy</b> your food and <u>waste nothing</u>.</li>
+        </ol>
+    </div>
+    <div class="right">
+        <h3>Useful words</h3>
+        <dl>
+            <dt>Surprise Bag</dt>
+            <dd>A bag of unsold food. You see the contents only after opening it.</dd>
+            <dt>Pickup Time</dt>
+            <dd>The time when the shop keeps your bag ready.</dd>
+            <dt>Surplus Food</dt>
+            <dd>Good food that was made but not sold that day.</dd>
+        </dl>
+    </div>
+    <div class="clear"></div>
+</div>
+
+<!-- Pickup timings -->
+<div class="section" id="timings">
+    <h2>Pickup Timings</h2>
+    <table>
+        <caption>Weekly pickup timings for all bags</caption>
+        <tr>
+            <th rowspan="2">Food Type</th>
+            <th colspan="2">Pickup Time</th>
+            <th rowspan="2">Bags Per Day</th>
+        </tr>
+        <tr>
+            <th>Monday to Friday</th>
+            <th>Saturday and Sunday</th>
+        </tr>
+        <tr>
+            <td>Hotel Breakfast</td>
+            <td>10:30 - 11:30</td>
+            <td>11:00 - 12:00</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>Bakery and Dessert</td>
+            <td>18:00 - 19:00</td>
+            <td>16:00 - 17:00</td>
+            <td>25</td>
+        </tr>
+        <tr>
+            <td>Caf&eacute;</td>
+            <td>17:30 - 18:30</td>
+            <td rowspan="2">17:00 - 18:00</td>
+            <td>15</td>
+        </tr>
+        <tr>
+            <td>Grocery, Fruit and Veg</td>
+            <td>20:00 - 21:00</td>
+            <td>30</td>
+        </tr>
+        <tr>
+            <td>Pizza and Sushi</td>
+            <td colspan="2">
+                <table>
+                    <tr>
+                        <th>Pizza</th>
+                        <th>Sushi</th>
+                    </tr>
+                    <tr>
+                        <td>22:00 - 22:30</td>
+                        <td>21:00 - 21:30</td>
+                    </tr>
+                </table>
+            </td>
+            <td>20</td>
+        </tr>
+        <tr>
+            <td colspan="4"><b>No pickup on public holidays</b></td>
+        </tr>
+    </table>
+</div>
+
+<!-- Partner shops -->
+<div class="section green" id="shops">
+    <h2>Our Partner Shops</h2>
+    <p class="intro">Three of the shops that save food with us.</p>
+    <div class="shops">
+        <div class="shop">
+            <div class="letters">NB</div>
+            <h3>Nordlys Bakery</h3>
+            <p>Bread and pastries</p>
+            <p><b>25 bags a day</b></p>
+        </div>
+        <div class="shop">
+            <div class="letters">HS</div>
+            <h3>Havn Sushi</h3>
+            <p>Rolls and rice bowls</p>
+            <p><b>8 bags a day</b></p>
+        </div>
+        <div class="shop">
+            <div class="letters">GM</div>
+            <h3>Gr&oslash;n Market</h3>
+            <p>Fruit, veg and groceries</p>
+            <p><b>30 bags a day</b></p>
+        </div>
+    </div>
+</div>
+
+<!-- Video -->
+<div class="section video" id="video">
+    <h2>Why Food Waste Matters</h2>
+    <p class="intro">Watch this video to know more.</p>
+    <iframe src="https://www.youtube.com/embed/6iqXH9RPK1w" title="Video about food waste"></iframe>
+    <p><a href="https://www.youtube.com/watch?v=6iqXH9RPK1w">Watch it on YouTube</a></p>
+</div>
+
+<!-- Reservation form -->
+<div class="section green" id="reserve">
+    <h2>Reserve a Bag</h2>
+    <p class="intro">Fill in the form and pay at the shop.</p>
+    <form method="get" action="#reserve">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="abc@example.com" required>
+
+        <label for="bag">Choose a Bag:</label>
+        <select id="bag" name="bag">
+            <option>Bakery Bag</option>
+            <option>Pizza Bag</option>
+            <option>Sushi Bag</option>
+            <option>Fruit &amp; Veg Bag</option>
+            <option>Caf&eacute; Bag</option>
+            <option>Dessert Bag</option>
+            <option>Grocery Bag</option>
+            <option>Hotel Breakfast Bag</option>
+        </select>
+
+        <label for="number">Number of Bags:</label>
+        <input type="number" id="number" name="number" placeholder="1" required>
+
+        <label for="date">Pickup Date:</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="note">Note for the Shop:</label>
+        <textarea id="note" name="note" rows="4" placeholder="Example: no nuts please"></textarea>
+
+        <button class="button" type="submit">Reserve Now</button>
+        <button class="button reset" type="reset">Clear</button>
+    </form>
+</div>
+
+<!-- Login form -->
+<div class="section" id="login">
+    <h2>Login</h2>
+    <p class="intro">Login to see your saved bags.</p>
+    <form method="get" action="#home">
+        <label for="useremail">Email:</label>
+        <input type="email" id="useremail" placeholder="abc@example.com" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+
+        <button class="button" type="submit">Login</button>
+    </form>
+</div>
+
+<!-- Project details -->
+<div class="section green" id="details">
+    <h2>Project Details</h2>
+    <table class="details">
+        <tr><th>Name</th><td>Abhinav Singh Bhadauria</td></tr>
+        <tr><th>Section</th><td>CSE-1</td></tr>
+        <tr><th>S.No.</th><td>37</td></tr>
+        <tr><th>Admission No.</th><td>2026B01010596</td></tr>
+        <tr><th>Semester</th><td>I (B.Tech 1st Year)</td></tr>
+        <tr><th>Subject</th><td>Web Designing (25VA151)</td></tr>
+        <tr><th>College</th><td>ABES Engineering College, Ghaziabad</td></tr>
+        <tr><th>Project</th><td>LastBite: A Surplus Food Saving Website</td></tr>
+    </table>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>
+        <a href="#home">Home</a>
+        <a href="#bags">Food Bags</a>
+        <a href="#timings">Timings</a>
+        <a href="#reserve">Reserve</a>
+    </p>
+    <p>&copy; 2027 LastBite. Student project by Abhinav Singh Bhadauria.</p>
+</div>
+
+</body>
+</html>
